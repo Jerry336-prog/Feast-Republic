@@ -117,7 +117,9 @@ export default function Auth({ kind = "login", admin = false }) {
             ? "Manage the kitchen, the orders and the little details that make every meal special."
             : "Save your favourites, find your previous feasts, and make the next one even easier."}
         </p>
-        <span aria-hidden="true">✳</span>
+        <span aria-hidden="true">
+          <Icon name="asterisk" size="1em" />
+        </span>
       </div>
       <div className="auth-form-wrap">
         {admin && (

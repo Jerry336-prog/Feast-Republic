@@ -8,7 +8,10 @@ export function Brand() {
   return (
     <Link className="brand" to="/" aria-label="Feast Republic home">
       <span className="brand-mark">
-        fr<span>✳</span>
+        fr
+        <span>
+          <Icon name="asterisk" size="1em" />
+        </span>
       </span>
       <span>
         FEAST
@@ -29,7 +32,9 @@ export default function Header() {
     <>
       <div className="announcement">
         GOOD FOOD. GREAT MOOD. <span>YOUR NEXT FEAST STARTS HERE.</span>
-        <span className="announcement-star">✳</span>
+        <span className="announcement-star">
+          <Icon name="asterisk" size="1em" />
+        </span>
       </div>
       <header className="site-header">
         <div className="container header-inner">

@@ -1,5 +1,9 @@
 import {
   ArrowRight,
+  ArrowUpRight,
+  ArrowDown,
+  Asterisk,
+  Star,
   ShoppingBag,
   Search,
   Plus,
@@ -40,6 +44,10 @@ import {
 } from "lucide-react";
 const icons = {
   arrow: ArrowRight,
+  diagonal: ArrowUpRight,
+  down: ArrowDown,
+  asterisk: Asterisk,
+  star: Star,
   bag: ShoppingBag,
   search: Search,
   plus: Plus,

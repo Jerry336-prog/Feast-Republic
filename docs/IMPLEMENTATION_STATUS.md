@@ -59,3 +59,7 @@ Cleanup verification: frontend lint, all 74 frontend tests and production build 
 ## Hosted frontend origin
 
 The user supplied https://feast-republic.vercel.app as the deployed frontend. Local frontend VITE_SITE_URL and backend FRONTEND_URL now use that origin; CORS and CSRF trust include it while retaining localhost development access. Production API routing is pending the Render backend URL. Local ignored env-file changes do not update the Vercel or Render dashboards automatically. No deployment or credential rotation was performed in this update.
+
+## UI icon consistency
+
+Replaced decorative Unicode asterisks, arrows and testimonial stars throughout the header/brand, homepage, offers, authentication artwork and footer with the shared Lucide SVG icon component. Copyright and registered-trademark marks remain text. Source scan found no remaining emoji-style UI glyphs. Lint, all 74 frontend tests and the production build passed; desktop and 390-pixel mobile homepage rendering were visually checked using an isolated demo preview. No public deployment was performed.

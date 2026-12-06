@@ -20,7 +20,10 @@ export default function Home() {
         <div className="feast-hero-shade" />
         <div className="feast-hero-content container">
           <span className="feast-hero-kicker">
-            <span aria-hidden="true">✳</span> A TABLE FULL OF NIGERIAN FLAVOUR
+            <span aria-hidden="true">
+              <Icon name="asterisk" size="1em" />
+            </span>{" "}
+            A TABLE FULL OF NIGERIAN FLAVOUR
           </span>
           <h1 id="feast-heading">
             This is what
@@ -37,7 +40,10 @@ export default function Home() {
               Explore the menu <Icon name="arrow" />
             </Link>
             <Link to="/about" className="feast-story-link">
-              The Feast story <span aria-hidden="true">↗</span>
+              The Feast story{" "}
+              <span aria-hidden="true">
+                <Icon name="diagonal" size="1em" />
+              </span>
             </Link>
           </div>
         </div>
@@ -61,7 +67,10 @@ export default function Home() {
                 .focus({ preventScroll: true });
             }}
           >
-            A little more to savour <span aria-hidden="true">↓</span>
+            A little more to savour{" "}
+            <span aria-hidden="true">
+              <Icon name="down" size="1em" />
+            </span>
           </Link>
           <span className="feast-hero-caption">
             NIGERIAN ROOTS. EVERYDAY JOY.
@@ -69,9 +78,10 @@ export default function Home() {
         </div>
       </section>
       <div className="ticker" aria-hidden="true">
-        <span>FRESH INGREDIENTS</span> ✳ <span>BOLD NIGERIAN FLAVOURS</span> ✳{" "}
-        <span>MADE FOR YOUR CRAVINGS</span> ✳ <span>GOOD FOOD, EVERY DAY</span>{" "}
-        ✳
+        <span>FRESH INGREDIENTS</span> <Icon name="asterisk" size="1em" />{" "}
+        <span>BOLD NIGERIAN FLAVOURS</span> <Icon name="asterisk" size="1em" />{" "}
+        <span>MADE FOR YOUR CRAVINGS</span> <Icon name="asterisk" size="1em" />{" "}
+        <span>GOOD FOOD, EVERY DAY</span> <Icon name="asterisk" size="1em" />
       </div>
       <CategoryPreview />
       <section id="favourites" className="section container" tabIndex="-1">
@@ -125,7 +135,7 @@ export default function Home() {
           </Link>
         </div>
         <span className="story-flower" aria-hidden="true">
-          ✳
+          <Icon name="asterisk" size="1em" />
         </span>
       </section>
       <section className="section container how-section">

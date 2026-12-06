@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { Link } from "react-router-dom";
 import { Brand } from "./Header";
 export default function Footer() {
@@ -30,7 +31,9 @@ export default function Footer() {
           Come hungry.
           <br />
           <em>Leave happy.</em>
-          <span>↗</span>
+          <span>
+            <Icon name="diagonal" size="1em" />
+          </span>
         </div>
       </div>
       <div className="container footer-bottom">

@@ -118,7 +118,7 @@ export function HomeExtras() {
           </Link>
         </div>
         <span className="offer-art" aria-hidden="true">
-          ✳
+          <Icon name="asterisk" size="1em" />
         </span>
       </section>
       <section className="container section">
@@ -139,7 +139,11 @@ export function HomeExtras() {
             ],
           ].map(([quote, name]) => (
             <blockquote key={name}>
-              <span aria-hidden="true">★★★★★</span>
+              <span className="rating-icons" aria-hidden="true">
+                {Array.from({ length: 5 }, (_, index) => (
+                  <Icon key={index} name="star" size={16} fill="currentColor" />
+                ))}
+              </span>
               <p>{quote}</p>
               <cite>{name} · Demo testimonial</cite>
             </blockquote>

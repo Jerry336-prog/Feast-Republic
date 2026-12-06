@@ -2614,3 +2614,25 @@ tbody tr:last-child td {
 .staff-permissions label {
   margin-top: 12px;
 }
+
+/* Shared SVG replacements for decorative UI symbols. */
+.rating-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.brand-mark > span,
+.announcement-star,
+.feast-hero-kicker > span,
+.footer-message > span,
+.story-flower,
+.offer-art {
+  line-height: 1;
+}
+.brand-mark > span > svg,
+.announcement-star > svg,
+.story-flower > svg,
+.offer-art > svg,
+.auth-art > span:last-child > svg {
+  display: block;
+}
