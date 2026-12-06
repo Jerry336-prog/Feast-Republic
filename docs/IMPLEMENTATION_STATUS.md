@@ -55,3 +55,7 @@ No live payments, public deployment, database reset or real email delivery was p
 Removed unused Vite starter assets and icon sprite, the abandoned backend JavaScript Supabase client/package files and its Node dependencies, and generated tool caches. Moved food-image provenance from public website files into `docs/assets/IMAGE_PROVENANCE.md`. Updated setup instructions and Git exclusions. Preserved migrations, seed data, tests, active imagery, local credentials, installed runtime dependencies and the local SQLite database. Frontend and backend source folders remain separate.
 
 Cleanup verification: frontend lint, all 74 frontend tests and production build passed; all 20 backend tests, Django system checks and migration drift checks passed. Git inclusion audit found zero local-secret matches or credential patterns in candidate source files. Both private environment files are excluded and both `.env.example` templates are included. Neither source folder is initialized as a Git repository yet; no push was performed.
+
+## Hosted frontend origin
+
+The user supplied https://feast-republic.vercel.app as the deployed frontend. Local frontend VITE_SITE_URL and backend FRONTEND_URL now use that origin; CORS and CSRF trust include it while retaining localhost development access. Production API routing is pending the Render backend URL. Local ignored env-file changes do not update the Vercel or Render dashboards automatically. No deployment or credential rotation was performed in this update.

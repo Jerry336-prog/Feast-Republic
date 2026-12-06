@@ -1,3 +1,7 @@
+# Private environment files; publish only the safe template
+.env
+.env.*
+!.env.example
 # Local configuration and credentials
 .env.local
 *.pem

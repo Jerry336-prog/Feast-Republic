@@ -39,7 +39,6 @@ export default function Footer() {
           <Link to="/privacy">Privacy</Link>
           <Link to="/terms">Terms</Link>
         </div>
-        <span>Group E · Online Food Ordering System</span>
       </div>
     </footer>
   );
