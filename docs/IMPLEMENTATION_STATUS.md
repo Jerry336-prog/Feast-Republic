@@ -1,0 +1,57 @@
+# Feast Republic implementation status
+
+Updated 6 December 2026. The React frontend now runs in API mode against the Django backend and Supabase PostgreSQL. The approved cream/red/charcoal/gold design and Nigerian-food hero are preserved. Public deployment and live payments remain outside the authorized work.
+
+## Installed structure
+
+- Frontend: `/Users/Jerry/Feast` — shared components, layouts, feature pages, services, hooks, stores and utilities.
+- Backend: `/Users/Jerry/Documents/Backend Project Folders/Feast Republic Backend sys` — `config`, ten domain apps, shared `common` utilities, migrations, tests and management commands.
+- Workspace: `/Users/Jerry/Documents/ChatGPT/Feast Republic` — pointers and verification screenshot. No monorepo move was performed.
+
+## Implemented functionality
+
+| Area | Implementation |
+|---|---|
+| Authentication | Registration, login/logout, HttpOnly JWT cookies, CSRF bootstrapping, refresh rotation/blacklisting, password changes/reset tokens, active-account and password-revocation checks |
+| Accounts | Own profile, addresses, favourites, current-price reordering, order history/details, payment recovery and cancellation before preparation |
+| Menu | Categories, reusable option groups, prices and promotions, availability/publication, historical-safe meal archive, validated Supabase image uploads and replaced-image cleanup |
+| Cart | Guest local bag, authenticated merge/replacement, customization fingerprints, quantity and selection validation, authoritative server pricing |
+| Checkout | Guest and account orders, delivery coverage/fees, restaurant hours and pause control, atomic discount reservations, idempotent order creation and historical snapshots |
+| Payments | Paystack test initialization, authenticated/session-authorized verification, amount/currency/reference validation, signed webhooks, duplicate-event and duplicate-payment safeguards |
+| Orders/delivery | Paid-only fulfilment, valid status transitions/history, kitchen/dispatch permissions, assignments and dispatch/completion timestamps, private guest ownership and restricted token tracking |
+| Refunds | Review records, explicit administrator submission, provider confirmation, selected payment attempt, duplicate-payment review and guards against resubmission after ambiguous timeouts |
+| Administration | Live dashboard, menu/category/options/zone/promotion CRUD, staff roles/permissions, customers, payment-attempt records, notifications, settings and audit log |
+| Reports/files | Verified-payment/refund analytics, CSV reports with formula escaping, authorized paid PDF receipts and backend OpenAPI schema |
+| Operations | Email outbox/retry, payment reconciliation, abandoned-order expiry, non-destructive catalogue seeding and private administrator-password commands |
+
+The catalogue contains 16 illustrative Nigerian meals. Existing records are preserved when seeding is repeated. Supabase PostgreSQL migrations are applied. Django tables have row-level security and public API-role access revoked; anonymous Data API access to orders returned HTTP 401. Supabase Storage uses `meal-images`, not Cloudinary. Only the backend holds database, storage-server and Paystack secrets.
+
+Development uses the Supabase transaction pooler on port 6543, disabled prepared statements/server-side cursors and connections closed after requests. This fixes the session-pool exhaustion found during concurrent browser requests.
+
+## Verification evidence
+
+- Backend: 20 automated tests pass. Coverage includes registration/session revocation, anonymous CSRF enforcement, guest ownership/tracking privacy, tampered totals, order idempotency, unavailable meals/zones, required/foreign customizations, cart merge and duplicate-line quantity preservation, address isolation, menu CRUD/archive/history, promotion reservations, payment amount checks/retries, signed duplicate webhooks, staff restrictions, fulfilment transitions, refunds, PDF/CSV and image rejection.
+- Frontend: ESLint passes, 74 Vitest tests pass and the production build passes. Tests include demo flows/routes plus credentialed API errors/refresh, guest CSRF initialization and paginated reads with destination validation and synchronized cart-line identity.
+- Django system checks pass; migration drift check reports no changes. OpenAPI validates with zero errors; minor inference warnings remain for generic action/path documentation.
+- Real Supabase connection, additive migrations, catalogue seed and requested owner-account preparation succeeded.
+- Browser: API-backed menu and meal details, add-to-bag, guest checkout, live delivery zones and calculated ₦1,900 total for ₦400 water plus ₦1,500 delivery; real test-operator login, live dashboard and 16-meal administration table.
+- Real HTTP API reads passed for current user, dashboard, menu, orders, payment attempts, reports, settings, staff, customers, notifications and audit logs. Guest checkout validation and order creation returned HTTP 200/201.
+- Paystack accepted the configured test key and created a real test authorization URL. The initial smoke request used a reserved `.invalid` test email, which Paystack rejected; retry with `test@example.com` succeeded. No card was charged and no successful external payment/webhook/refund is claimed.
+- Supabase upload, public WebP delivery and image conversion passed with a generated 32×32 test image; that image was removed afterwards.
+- The temporary verification operator is disabled and the identified unpaid integration order is cancelled after testing. The owner account remains separate and requires a privately chosen password.
+
+## Remaining external acceptance and configuration
+
+1. Set the owner password privately with `python manage.py set_admin_password your-admin-email@example.com`, then use `/admin/login`.
+2. Email currently uses Django's console backend. Configure SMTP and a verified sender before expecting real password-reset, invitation or order emails.
+3. Complete a Paystack test-card payment in the provider UI and verify a publicly delivered signed webhook and refund callback. Automated payment success/failure tests use mocks; initialization alone is not a completed payment.
+4. A public HTTPS webhook address, deployment hosts, production routing/CORS/CSRF/cookies and a scheduler must be configured when deployment is authorized. The development server and local in-memory throttles are not a production multi-worker setup; use a shared cache/rate limiter there.
+5. Restaurant contact details, operating hours, prices, delivery coverage, policies and illustrative imagery require owner approval before launch. The kitchen enforces configured hours even during local testing.
+
+No live payments, public deployment, database reset or real email delivery was performed. See the backend README for setup, dependencies, maintenance commands and architecture explanations.
+
+## GitHub preparation cleanup — 6 December 2026
+
+Removed unused Vite starter assets and icon sprite, the abandoned backend JavaScript Supabase client/package files and its Node dependencies, and generated tool caches. Moved food-image provenance from public website files into `docs/assets/IMAGE_PROVENANCE.md`. Updated setup instructions and Git exclusions. Preserved migrations, seed data, tests, active imagery, local credentials, installed runtime dependencies and the local SQLite database. Frontend and backend source folders remain separate.
+
+Cleanup verification: frontend lint, all 74 frontend tests and production build passed; all 20 backend tests, Django system checks and migration drift checks passed. Git inclusion audit found zero local-secret matches or credential patterns in candidate source files. Both private environment files are excluded and both `.env.example` templates are included. Neither source folder is initialized as a Git repository yet; no push was performed.

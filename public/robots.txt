@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /account/
+Disallow: /payment/
+Disallow: /order/
+Disallow: /track-order/
+Disallow: /reset-password
