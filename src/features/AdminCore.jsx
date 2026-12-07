@@ -220,8 +220,8 @@ function DemoDashboard() {
 }
 export function OrderTable({ orders }) {
   return orders.length ? (
-    <div className="table-scroll">
-      <table>
+    <div className="table-scroll order-table-scroll">
+      <table className="order-table" role="table">
         <thead>
           <tr>
             <th>Order</th>
@@ -238,25 +238,28 @@ export function OrderTable({ orders }) {
         <tbody>
           {orders.map((order) => (
             <tr key={order.id}>
-              <td>
+              <td data-label="Order">
                 <Link to={`/admin/orders/${order.id}`} className="table-link">
                   {order.number}
                 </Link>
               </td>
-              <td>{order.name}</td>
-              <td>{new Date(order.created).toLocaleDateString("en-NG")}</td>
-              <td>{money(order.total)}</td>
-              <td>
+              <td data-label="Customer">{order.name}</td>
+              <td data-label="Placed">
+                {new Date(order.created).toLocaleDateString("en-NG")}
+              </td>
+              <td data-label="Total">{money(order.total)}</td>
+              <td data-label="Payment">
                 <Status value={order.paymentStatus} />
               </td>
-              <td>
+              <td data-label="Status">
                 <Status value={order.status} />
               </td>
-              <td>
+              <td data-label="Action">
                 <Link
                   to={`/admin/orders/${order.id}`}
                   aria-label={`View ${order.number}`}
                 >
+                  <span className="order-action-text">View order</span>
                   <Icon name="chevron" size={18} />
                 </Link>
               </td>

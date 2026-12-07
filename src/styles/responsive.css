@@ -1,0 +1,292 @@
+/* Layout containment: scroll wide data inside its region, never the page. */
+#root,
+.admin-shell,
+.admin-main,
+.admin-content {
+  min-width: 0;
+  width: 100%;
+}
+.admin-content > *,
+.admin-two-column > *,
+.admin-editor > *,
+.form-grid > *,
+.account-form-grid > *,
+.contact-layout > *,
+.meal-detail > *,
+.checkout-layout > *,
+.order-layout > * {
+  min-width: 0;
+}
+.table-scroll {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.icon-button {
+  position: relative;
+}
+input,
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+.food-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.food-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.food-bottom {
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+.food-bottom strong {
+  min-width: 0;
+}
+.food-bottom .add-button,
+.favourite-button {
+  flex-shrink: 0;
+}
+.order-action-text {
+  display: none;
+}
+@media (max-width: 900px) {
+  .admin-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-two-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-topbar > div:first-child,
+  .admin-topbar > div > span,
+  .admin-heading > div {
+    min-width: 0;
+  }
+  .admin-topbar strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .admin-topbar > div:last-child {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 800px) {
+  /* Keep iOS from zooming forms on focus. */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .food-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .heading-row,
+  .admin-heading,
+  .section-heading {
+    min-width: 0;
+  }
+  .admin-heading h1 {
+    overflow-wrap: break-word;
+  }
+  .dialog {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100svh - 24px);
+    overflow-y: auto;
+  }
+}
+@media (max-width: 600px) {
+  .order-table-scroll {
+    overflow: visible;
+  }
+  .order-table-scroll .order-table {
+    display: block;
+    min-width: 0;
+  }
+  .order-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .order-table tbody {
+    display: grid;
+    gap: 12px;
+  }
+  .order-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--cream);
+  }
+  .order-table td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
+  .order-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 10px;
+  }
+  .order-table td:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .order-table td:nth-child(4) {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+    font-weight: 650;
+  }
+  .order-table td:last-child {
+    grid-column: 1 / -1;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .order-table td:last-child::before {
+    display: none;
+  }
+  .order-table td:last-child a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 36px;
+    color: var(--red);
+    font-weight: 600;
+  }
+  .order-action-text {
+    display: inline;
+  }
+}
+@media (max-width: 560px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+  .food-grid {
+    gap: 16px 12px;
+  }
+  .food-image {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .food-info {
+    padding: 12px 11px;
+  }
+  .food-info .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+  }
+  .food-info h3 {
+    font-size: 14px;
+    line-height: 1.35;
+    letter-spacing: -0.25px;
+    min-height: 2.7em;
+    margin: 7px 0;
+    overflow-wrap: break-word;
+  }
+  .food-info p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 11px;
+    line-height: 1.5;
+    min-height: 3em;
+    margin-bottom: 10px;
+  }
+  .food-bottom {
+    padding-top: 6px;
+    flex-wrap: wrap;
+  }
+  .food-bottom strong {
+    font-size: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 6px;
+  }
+  .food-bottom strong del {
+    font-size: 10px;
+    margin: 0;
+  }
+  .food-bottom .add-button {
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+  }
+  .favourite-button {
+    width: 44px;
+    height: 44px;
+    top: 7px;
+    right: 7px;
+  }
+  .food-card:not(.unavailable) .food-tag {
+    display: none;
+  }
+  .food-tag {
+    left: 7px;
+    bottom: 7px;
+    padding: 5px 7px;
+    font-size: 8px;
+  }
+  .admin-topbar {
+    gap: 8px;
+  }
+  .admin-topbar > div > span {
+    gap: 6px;
+  }
+  .admin-heading h1 {
+    font-size: clamp(24px, 6.1vw, 29px);
+  }
+  .admin-shell .section-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .admin-shell .panel,
+  .account-form-grid .panel {
+    padding: 16px;
+  }
+  .stat-card > strong {
+    font-size: clamp(20px, 5.5vw, 25px);
+    overflow-wrap: anywhere;
+  }
+  .admin-toolbar {
+    align-items: stretch;
+  }
+  .admin-toolbar > label {
+    min-width: 0;
+    flex: 1 1 130px;
+  }
+  .admin-toolbar > label input,
+  .admin-toolbar > label select {
+    width: 100%;
+    max-width: 100%;
+  }
+  .notification-list article > div {
+    min-width: 0;
+    flex-basis: calc(100% - 40px);
+  }
+  .bar-chart > div {
+    grid-template-columns: minmax(72px, 0.8fr) minmax(0, 1.4fr) 16px;
+  }
+}

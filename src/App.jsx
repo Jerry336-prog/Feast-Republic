@@ -19,6 +19,7 @@ import { isDemo, request } from "./services/api";
 import ServerSync from "./components/ServerSync";
 import "./App.css";
 import "./styles/frontend.css";
+import "./styles/responsive.css";
 function RouteEffects() {
   const location = useLocation();
   const navigate = useNavigate();
