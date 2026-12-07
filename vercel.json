@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/api/:path*",
+      "source": "/api/:path(.*)",
       "destination": "https://feast-republic-backend-sys.onrender.com/api/:path*"
     },
     {
@@ -11,7 +11,7 @@
   ],
   "headers": [
     {
-      "source": "/api/:path*",
+      "source": "/api/:path(.*)",
       "headers": [
         {
           "key": "Cache-Control",
