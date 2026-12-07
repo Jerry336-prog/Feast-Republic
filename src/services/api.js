@@ -63,8 +63,32 @@ export async function request(
     await refreshRequest;
     return request(path, { method, body, signal, retry: false });
   }
-  const data =
-    response.status === 204 ? null : await response.json().catch(() => null);
+  let data = null;
+  if (response.status !== 204) {
+    const contentType = response.headers.get("Content-Type") || "";
+    if (contentType.includes("text/html")) {
+      throw new ApiError(
+        response.ok
+          ? "The website could not reach the restaurant API. Please try again shortly."
+          : "The restaurant service is temporarily unavailable. Please try again shortly.",
+        response.ok ? 502 : response.status,
+      );
+    }
+    try {
+      data = await response.json();
+    } catch {
+      throw new ApiError(
+        "The restaurant API returned an invalid response. Please try again shortly.",
+        502,
+      );
+    }
+    if (data === null) {
+      throw new ApiError(
+        "The restaurant API returned an empty response. Please try again shortly.",
+        502,
+      );
+    }
+  }
   if (!response.ok)
     throw new ApiError(
       data?.detail ||
@@ -86,7 +110,12 @@ export async function requestList(initial, options = {}) {
   for (let page = 0; path && page < 100; page++) {
     const data = await request(path, options);
     if (Array.isArray(data)) return data;
-    result.push(...(data?.results || []));
+    if (!Array.isArray(data?.results))
+      throw new ApiError(
+        "The restaurant API returned an invalid collection.",
+        502,
+      );
+    result.push(...data.results);
     if (!data?.next) return result;
     const next = new URL(data.next, base);
     if (next.origin !== base.origin || !next.pathname.startsWith(base.pathname))

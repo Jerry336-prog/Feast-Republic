@@ -63,3 +63,7 @@ The user supplied https://feast-republic.vercel.app as the deployed frontend. Lo
 ## UI icon consistency
 
 Replaced decorative Unicode asterisks, arrows and testimonial stars throughout the header/brand, homepage, offers, authentication artwork and footer with the shared Lucide SVG icon component. Copyright and registered-trademark marks remain text. Source scan found no remaining emoji-style UI glyphs. Lint, all 74 frontend tests and the production build passed; desktop and 390-pixel mobile homepage rendering were visually checked using an isolated demo preview. No public deployment was performed.
+
+## Live authentication repair — 7 December 2026
+
+Live investigation confirmed that /api/v1/health/ on the Vercel domain returned the SPA HTML with HTTP 200. Added an external /api rewrite to the supplied Render backend ahead of the SPA fallback and disabled browser caching for API responses. The API client now rejects HTML, malformed/empty JSON and invalid collection shapes rather than treating deployment errors as successful requests. Frontend lint, 77 tests and production build passed. Render separately returned a DisallowedHost debug page; the backend now automatically accepts its trusted RENDER_EXTERNAL_HOSTNAME and forces DEBUG=False on Render, with a deployment regression test. All 21 backend tests, system checks and migration drift checks passed locally. Live deployment and authentication acceptance are recorded below after verification.

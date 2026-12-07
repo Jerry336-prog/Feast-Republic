@@ -1,8 +1,23 @@
 {
   "rewrites": [
     {
-      "source": "/((?!images/|assets/|favicon.svg|robots.txt).*)",
+      "source": "/api/:path*",
+      "destination": "https://feast-republic-backend-sys.onrender.com/api/:path*"
+    },
+    {
+      "source": "/((?!api/|images/|assets/|favicon.svg|robots.txt).*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store, max-age=0"
+        }
+      ]
     }
   ]
 }

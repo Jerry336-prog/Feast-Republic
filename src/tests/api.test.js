@@ -93,3 +93,43 @@ it("reads all collection pages without following a foreign destination", async (
   await expect(requestList("menu/")).rejects.toMatchObject({ status: 502 });
   expect(fetch).toHaveBeenCalledTimes(3);
 });
+
+it("rejects a successful SPA HTML response instead of treating it as API success", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi
+      .fn()
+      .mockResolvedValue(
+        new Response("<!doctype html><html></html>", {
+          status: 200,
+          headers: { "Content-Type": "text/html" },
+        }),
+      ),
+  );
+  await expect(request("auth/me/")).rejects.toMatchObject({
+    status: 502,
+    message: expect.stringContaining("restaurant API"),
+  });
+});
+it("reports malformed and empty API responses", async () => {
+  const fetch = vi
+    .fn()
+    .mockResolvedValueOnce(new Response("broken JSON", { status: 200 }))
+    .mockResolvedValueOnce(new Response("null", { status: 200 }));
+  vi.stubGlobal("fetch", fetch);
+  await expect(request("auth/me/")).rejects.toMatchObject({ status: 502 });
+  await expect(request("auth/me/")).rejects.toMatchObject({ status: 502 });
+});
+it("rejects invalid collection shapes instead of silently showing an empty menu", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi
+      .fn()
+      .mockResolvedValue(
+        new Response(JSON.stringify({ detail: "wrong endpoint" }), {
+          status: 200,
+        }),
+      ),
+  );
+  await expect(requestList("menu/")).rejects.toMatchObject({ status: 502 });
+});
