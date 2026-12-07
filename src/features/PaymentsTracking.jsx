@@ -10,7 +10,13 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession, useUI } from "../stores/sessionStore";
 import { useCartStore } from "../stores/cartStore";
 import { useDemoStore } from "../stores/demoStore";
-import { isDemo, request, errorMessage, apiBase } from "../services/api";
+import {
+  isDemo,
+  request,
+  requestList,
+  errorMessage,
+  apiBase,
+} from "../services/api";
 import { money } from "../data/menu";
 import {
   PageHeading,
@@ -414,6 +420,7 @@ export function OrderSummary({ order }) {
           <strong>{money(order.total)}</strong>
         </p>
       </div>
+      <TrackingAccess token={order.token} />
       <div className="order-delivery">
         <h3>Delivering to</h3>
         <p>{order.name}</p>
@@ -474,10 +481,86 @@ export function Confirmation() {
     </section>
   );
 }
+export function TrackingAccess({ token }) {
+  const notify = useUI((state) => state.notify);
+  const [manual, setManual] = useState(false);
+  const link = `${window.location.origin}/track-order/${encodeURIComponent(token)}`;
+  async function copy(value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      notify("Tracking details copied.");
+    } catch {
+      setManual(true);
+    }
+  }
+  return (
+    <div className="tracking-access">
+      <h3>Your tracking link</h3>
+      <p>
+        Keep this private link to follow this order, including after delivery.
+      </p>
+      <div className="inline-actions">
+        <Link
+          className="text-link"
+          to={`/track-order/${encodeURIComponent(token)}`}
+        >
+          Open order tracking
+        </Link>
+        <button className="text-link" onClick={() => copy(link)}>
+          Copy tracking link
+        </button>
+        <button className="text-link" onClick={() => copy(token)}>
+          Copy token
+        </button>
+      </div>
+      {manual && (
+        <label>
+          Copy your tracking link
+          <input
+            readOnly
+            value={link}
+            onFocus={(event) => event.target.select()}
+          />
+        </label>
+      )}
+    </div>
+  );
+}
+function isActiveOrder(order) {
+  return !["DELIVERED", "CANCELLED", "REJECTED"].includes(order.status);
+}
 export function Track() {
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
+  const user = useSession((state) => state.user);
+  const lastOrder = useSession((state) => state.lastOrder);
+  const demoOrders = useDemoStore((state) => state.database.orders);
+  const [open, setOpen] = useState(false);
+  const [highlighted, setHighlighted] = useState(-1);
+  const activeQuery = useQuery({
+    queryKey: ["active-orders", user?.id || "guest"],
+    enabled: !isDemo,
+    queryFn: ({ signal }) => requestList("orders/active/", { signal }),
+    refetchInterval: 20000,
+    staleTime: 0,
+  });
+  const orders = isDemo
+    ? demoOrders.filter(
+        (order) =>
+          isActiveOrder(order) &&
+          ((user && order.customerId === user.id) ||
+            order.token === lastOrder?.token),
+      )
+    : activeQuery.data || [];
+  const suggestions = orders.filter((order) =>
+    `${order.number} ${order.token}`
+      .toLowerCase()
+      .includes(value.toLowerCase().trim()),
+  );
+  function choose(order) {
+    navigate(`/track-order/${encodeURIComponent(order.token)}`);
+  }
   function submit(event) {
     event.preventDefault();
     let token = value.trim();
@@ -505,19 +588,123 @@ export function Track() {
         }
         description="A little anticipation. A delicious destination."
       />
+      <DemoNotice />
       <div className="track-card">
         <Icon name="truck" size={36} />
         <h2>Where’s my order?</h2>
-        <p>Paste the secure link or tracking token from your confirmation.</p>
+        <p>
+          Select an order still in progress, or paste a tracking link for any
+          previous order. Copy your link from the order confirmation or My
+          orders.
+        </p>
+        {!user && (
+          <p className="subtle">
+            Guest orders appear in the browser used at checkout.{" "}
+            <Link to="/login">Sign in</Link> to see your account orders.
+          </p>
+        )}
         <form className="track-form" onSubmit={submit}>
-          <label htmlFor="tracking-token">Tracking link or token</label>
-          <input
-            id="tracking-token"
-            required
-            value={value}
-            onChange={(event) => setValue(event.target.value)}
-            placeholder="Your secure tracking token"
-          />
+          <label htmlFor="tracking-token">Your orders or tracking link</label>
+          <div
+            className="tracking-picker"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget))
+                setOpen(false);
+            }}
+          >
+            <input
+              id="tracking-token"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={open}
+              aria-controls="active-order-options"
+              aria-activedescendant={
+                open && suggestions[highlighted]
+                  ? `active-order-${highlighted}`
+                  : undefined
+              }
+              autoComplete="off"
+              onFocus={() => setOpen(true)}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  setOpen(false);
+                  setHighlighted(-1);
+                }
+                if (["ArrowDown", "ArrowUp"].includes(event.key)) {
+                  event.preventDefault();
+                  setOpen(true);
+                  setHighlighted((index) => {
+                    if (!suggestions.length) return -1;
+                    if (index < 0)
+                      return event.key === "ArrowDown"
+                        ? 0
+                        : suggestions.length - 1;
+                    return (
+                      (index +
+                        (event.key === "ArrowDown" ? 1 : -1) +
+                        suggestions.length) %
+                      suggestions.length
+                    );
+                  });
+                }
+                if (event.key === "Enter" && open && suggestions[highlighted]) {
+                  event.preventDefault();
+                  choose(suggestions[highlighted]);
+                }
+              }}
+              required
+              value={value}
+              onChange={(event) => {
+                setValue(event.target.value);
+                setOpen(true);
+                setHighlighted(-1);
+              }}
+              placeholder="Select an order or paste your link"
+            />
+            {open && (
+              <div className="active-order-menu">
+                <div
+                  id="active-order-options"
+                  role="listbox"
+                  aria-label="Orders in progress"
+                >
+                  {suggestions.map((order, index) => (
+                    <button
+                      type="button"
+                      role="option"
+                      id={`active-order-${index}`}
+                      aria-selected={highlighted === index}
+                      key={order.id}
+                      onMouseDown={(event) => event.preventDefault()}
+                      onClick={() => choose(order)}
+                    >
+                      <strong>{order.number}</strong>
+                      <span>
+                        {order.status.replaceAll("_", " ").toLowerCase()} ·{" "}
+                        {money(order.total)}
+                      </span>
+                      <small>
+                        {new Date(order.created).toLocaleDateString("en-NG")}
+                      </small>
+                    </button>
+                  ))}
+                </div>
+                {!suggestions.length && (
+                  <p>
+                    {activeQuery.isFetching && !isDemo
+                      ? "Finding your orders…"
+                      : activeQuery.isError && !isDemo
+                        ? "Your orders could not be loaded. You can still paste a tracking link."
+                        : "No matching orders in progress. You can paste a previous order’s link here."}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+          <p className="subtle">
+            Delivered and cancelled orders leave this list. Their saved tracking
+            links still work.
+          </p>
           <button className="button">
             Find my feast
             <Icon name="arrow" />

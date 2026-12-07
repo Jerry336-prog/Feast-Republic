@@ -79,7 +79,14 @@ export function useRemove(resource) {
   });
 }
 export function useSettings() {
-  return useCollection("settings");
+  return useQuery({
+    queryKey: ["settings", false],
+    queryFn: ({ signal }) =>
+      isDemo
+        ? useDemoStore.getState().database.settings
+        : request("restaurant/", { signal }),
+    staleTime: 30000,
+  });
 }
 export function useCatalog() {
   return useCollection("menu");

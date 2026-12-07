@@ -44,3 +44,15 @@ API-mode payment pages use actual payment attempts, not fabricated transactions 
 Administrators control settings, finance, roles and menu structure. Staff receive explicit `orders`, `kitchen`, `deliveries` and/or `availability` permissions. Backend status actions enforce the relevant permission; staff availability edits cannot change prices. Sensitive management actions produce audit records.
 
 The backend README documents environment variables, migrations, private administrator password setup, outbox retries, reconciliation and expiry commands. Production email delivery, public webhook receipt, test-card settlement and deployment acceptance remain external checks; see IMPLEMENTATION_STATUS.md.
+
+
+## Active order suggestions (2026-12-07)
+
+`GET /orders/active/` returns the existing paginated collection shape, ordered newest first.
+Each row contains `id`, `number`, `token`, `status`, `paymentStatus`, `created`, and `total` only.
+Authenticated customers receive their own orders plus guest orders owned by the current browser session.
+Guests receive only their current session's guest orders; a new/unknown session receives an empty list.
+The endpoint does not create guest sessions on reads. Responses are private and must not be cached.
+Delivered, cancelled, rejected, and expired unpaid orders are excluded. The frontend refreshes every
+20 seconds while the page is active. `GET /tracking/:token/` remains available for terminal orders.
+`GET /restaurant/` returns one settings object, never a collection; use `request`, not `requestList`.

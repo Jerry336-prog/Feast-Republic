@@ -3,6 +3,7 @@ import {
   render,
   screen,
   cleanup,
+  act,
   within,
   waitFor,
 } from "@testing-library/react";
@@ -290,4 +291,64 @@ describe("Operational frontend behavior", () => {
         .history.at(-1).status,
     ).toBe("CONFIRMED");
   });
+});
+
+it("shows only owned active orders and removes delivered orders from the picker", async () => {
+  useSession.getState().enterDemo("customer");
+  const initial = useDemoStore.getState().database;
+  const template = initial.orders[0];
+  const orders = Array.from({ length: 5 }, (_, i) => ({
+    ...template,
+    id: `test-${i}`,
+    number: `FR-ACTIVE-${i}`,
+    token: `sample-active-${i}`,
+    customerId: "customer-1",
+    status: "PREPARING",
+  }));
+  useDemoStore.setState({
+    database: {
+      ...initial,
+      orders: [
+        ...orders,
+        {
+          ...template,
+          id: "stranger",
+          number: "FR-STRANGER",
+          customerId: "other",
+          status: "PREPARING",
+        },
+      ],
+    },
+  });
+  const user = userEvent.setup();
+  mount("/track-order");
+  await user.click(screen.getByRole("combobox"));
+  expect(screen.getAllByRole("option")).toHaveLength(5);
+  expect(screen.queryByText("FR-STRANGER")).not.toBeInTheDocument();
+  act(() =>
+    useDemoStore.setState({
+      database: {
+        ...initial,
+        orders: orders.map((o, i) =>
+          i === 0 ? { ...o, status: "DELIVERED" } : o,
+        ),
+      },
+    }),
+  );
+  expect(screen.getAllByRole("option")).toHaveLength(4);
+  await user.keyboard("{ArrowDown}{Enter}");
+  expect(await screen.findByText("FR-ACTIVE-1")).toBeInTheDocument();
+});
+it("allows completed orders to be opened with their copied tracking link", async () => {
+  const initial = useDemoStore.getState().database;
+  const completed = { ...initial.orders[0], status: "DELIVERED" };
+  useDemoStore.setState({ database: { ...initial, orders: [completed] } });
+  const user = userEvent.setup();
+  mount("/track-order");
+  await user.type(
+    screen.getByRole("combobox"),
+    `https://feast-republic.vercel.app/track-order/${completed.token}`,
+  );
+  await user.click(screen.getByRole("button", { name: /Find my feast/ }));
+  expect(await screen.findByText(completed.number)).toBeInTheDocument();
 });

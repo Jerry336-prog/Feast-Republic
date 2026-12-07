@@ -63,7 +63,7 @@ export function Summary({ bag, discount = 0, fee = null, children }) {
       )}
       <div>
         <span>Delivery</span>
-        <strong>{fee === null ? "Select a zone" : money(fee)}</strong>
+        <strong>{fee === null ? "Choose delivery area" : money(fee)}</strong>
       </div>
       <div className="total">
         <strong>{fee === null ? "Food total" : "Total"}</strong>
@@ -240,7 +240,7 @@ export function Checkout() {
     event.preventDefault();
     setError("");
     if (bag.loading || bag.error || !zone) {
-      setError("Please wait for menu data and select a delivery zone.");
+      setError("Please wait for menu data and choose your delivery area.");
       return;
     }
     if (bag.lines.some((line) => line.issue)) {
@@ -405,13 +405,13 @@ export function Checkout() {
               required
               defaultValue={saved?.address || ""}
             />
-            <Field full label="Delivery zone">
+            <Field full label="Delivery area & fee">
               <select
                 value={zoneId}
                 onChange={(event) => setZoneId(event.target.value)}
                 required
               >
-                <option value="">Select a delivery zone</option>
+                <option value="">Choose your delivery area</option>
                 {zones.data
                   ?.filter((item) => item.active)
                   .map((item) => (
@@ -431,8 +431,10 @@ export function Checkout() {
             </Field>
           </div>
           <p className="subtle">
-            Outside these zones? Please <Link to="/contact">contact us</Link>{" "}
-            before ordering.
+            Each delivery area groups addresses with the same delivery fee.
+            Choose the area the restaurant has confirmed for your address. Not
+            sure which one applies?{" "}
+            <Link to="/contact">Contact us to confirm</Link> before paying.
           </p>
           <FormMessage
             error

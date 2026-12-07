@@ -290,3 +290,60 @@ textarea {
     grid-template-columns: minmax(72px, 0.8fr) minmax(0, 1.4fr) 16px;
   }
 }
+
+/* Tracking links stay usable on narrow screens. */
+.tracking-picker {
+  position: relative;
+  min-width: 0;
+}
+.tracking-picker > input {
+  width: 100%;
+}
+.active-order-menu {
+  border: 1px solid #ded9cf;
+  border-radius: 8px;
+  background: #fffdf8;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.active-order-menu [role="listbox"] {
+  max-height: 300px;
+  overflow-y: auto;
+}
+.active-order-menu [role="option"] {
+  display: grid;
+  text-align: left;
+  width: 100%;
+  padding: 14px 16px;
+  gap: 5px;
+  border: 0;
+  border-bottom: 1px solid #e9e4db;
+  background: transparent;
+  color: #29261f;
+  overflow-wrap: anywhere;
+}
+.active-order-menu [role="option"]:hover,
+.active-order-menu [aria-selected="true"],
+.active-order-menu [role="option"]:focus-visible {
+  background: #f6e8de;
+}
+.active-order-menu p {
+  padding: 14px;
+  font-size: 14px;
+}
+.active-order-menu span,
+.active-order-menu small {
+  font-size: 14px;
+}
+.tracking-access {
+  padding-block: 20px;
+  border-top: 1px solid #e9e4db;
+}
+.tracking-access p,
+.track-form > .subtle {
+  font-size: 14px;
+}
+.tracking-access input {
+  width: 100%;
+  min-width: 0;
+}

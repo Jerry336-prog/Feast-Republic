@@ -85,3 +85,21 @@ The public debug page was disabled on Render. Credentials previously pasted into
 Implemented a two-column mobile food grid and corrected the reproduced admin page overflow caused by positioned accessibility text escaping wide table containers. Mobile order rows render as labelled cards; shared layout containment, viewport-sized dialogs, toolbars, headings and 16px form controls improve the remaining pages. Browser audit: 50 routes across seven widths (320, 390, 430, 768, 900, 1024, 1440), plus a narrow-phone repeat: 400 checks, zero page-overflow/render failures. Food grids below 800px consistently had two columns. Mobile dialog/sidebar and food/dashboard visuals were checked. Lint, 77 tests and production build passed. See RESPONSIVE_QA.md for exact coverage and limits.
 
 Responsive rollout acceptance: frontend commit af6c656 deployed READY to the existing Vercel production project. Live /menu at a 390px viewport displayed two 173px food-card columns, document width exactly 390px, and 16px search text. Public menu and API health returned HTTP 200. Account/admin layouts were verified using isolated populated demo fixtures; no production accounts or orders were changed for this layout audit.
+
+
+## 2026-12-07 — Tracking access and checkout settings
+
+- Added a keyboard-accessible active-order picker; five simultaneous orders can be selected independently.
+  Account and guest session ownership is enforced by Django, with no customer tokens stored in browser localStorage.
+- Completed/cancelled/rejected orders leave suggestions; copied links still open historical tracking.
+- Confirmation and account order details expose Copy tracking link / Copy token actions, with a selectable
+  link fallback when clipboard access is unavailable.
+- Fixed checkout's invalid collection error: restaurant settings are a singleton API object.
+- Clarified the existing fixed delivery-area fee selector. No geographic coverage or distance pricing
+  was invented; the user cancelled the proposed location-based pricing implementation.
+- Verification: frontend lint, 80 Vitest tests and production build passed; backend 26 tests passed,
+  Django system checks and migration drift passed. OpenAPI validation reported zero errors and two
+  existing warnings (favourites parameter inference and payment operation-id collision).
+- Browser verification: five-order mobile demo picker, keyboard navigation, copy-link success toast,
+  and API-mode checkout backed by real database reads. The restaurant settings object and both
+  delivery fees loaded without the collection error or console errors at 390px. These changes have not been published to Vercel/Render. No payments were made.
