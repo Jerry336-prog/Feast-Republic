@@ -61,7 +61,7 @@ export function LiveDashboard() {
           <option value="month">This month</option>
         </select>
       </AdminHeading>
-      <DataState query={query}>
+      <DataState query={query} loading="table">
         {(data) => (
           <>
             {role === "admin" ? (
@@ -117,7 +117,7 @@ export function LiveDashboard() {
             </div>
             <section className="panel">
               <h2>Fresh from the order book</h2>
-              <DataState query={orders}>
+              <DataState query={orders} loading="table">
                 {(items) => <OrderTable orders={items.slice(0, 5)} />}
               </DataState>
             </section>
@@ -157,7 +157,7 @@ export function LivePayments() {
           )}
         </select>
       </div>
-      <DataState query={query}>
+      <DataState query={query} loading="table">
         {(items) => (
           <div className="panel table-scroll">
             <table>
@@ -257,7 +257,7 @@ export function LiveTransaction() {
     }
   }
   return (
-    <DataState query={query}>
+    <DataState query={query} loading="table">
       {(payment) => (
         <>
           <AdminHeading
@@ -265,7 +265,7 @@ export function LiveTransaction() {
             description={payment.reference}
           />
           <div className="admin-two-column">
-            <DataState query={order}>
+            <DataState query={order} loading="meal">
               {(data) => <OrderSummary order={data} />}
             </DataState>
             <section className="panel detail-list">
@@ -405,7 +405,7 @@ export function LiveReports() {
           </select>
         </label>
       </div>
-      <DataState query={query}>
+      <DataState query={query} loading="table">
         {(data) => (
           <>
             <Stats data={data} />
@@ -413,8 +413,8 @@ export function LiveReports() {
               <h2>{label(kind)} report</h2>
               <p>
                 Net revenue includes verified payment attempts less refunds
-                confirmed by the payment provider. Pending refunds remain separate until
-                completion.
+                confirmed by the payment provider. Pending refunds remain
+                separate until completion.
               </p>
               <button
                 className="button outline"

@@ -65,7 +65,7 @@ export function CategoryPreview() {
           Find your favourite <Icon name="arrow" />
         </Link>
       </div>
-      <DataState query={query}>
+      <DataState query={query} loading="cards">
         {(items) => (
           <div className="category-grid">
             {items
@@ -181,7 +181,7 @@ export default function Offers() {
         }
         description="Good combinations. Delicious possibilities."
       />
-      <DataState query={promotions}>
+      <DataState query={promotions} loading="cards">
         {(items) => (
           <div className="promotion-grid">
             {items
@@ -215,7 +215,7 @@ export default function Offers() {
           <h2>The complete feast.</h2>
         </div>
       </div>
-      <DataState query={menu}>
+      <DataState query={menu} loading="cards">
         {(items) => (
           <div className="food-grid">
             {items

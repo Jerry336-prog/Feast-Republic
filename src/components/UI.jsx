@@ -55,16 +55,64 @@ export function Empty({
     </div>
   );
 }
-export function Loading() {
+export function Loading({ variant = "cards", count = 3 }) {
+  const blocks = Array.from({ length: count }, (_, index) => index);
   return (
-    <div role="status" aria-label="Loading content" className="skeleton-grid">
-      {[1, 2, 3].map((value) => (
-        <div className="skeleton-card" key={value}>
-          <div />
-          <span />
-          <span />
+    <div
+      role="status"
+      aria-label="Loading content"
+      className={`page-skeleton page-skeleton-${variant}`}
+    >
+      {variant === "meal" ? (
+        <>
+          <div className="skeleton-meal-media" />
+          <div className="skeleton-meal-copy">
+            <span className="skeleton-line short" />
+            <span className="skeleton-line title" />
+            <span className="skeleton-line" />
+            <span className="skeleton-line" />
+            <div className="skeleton-option-row" />
+            <div className="skeleton-button" />
+          </div>
+        </>
+      ) : variant === "form" ? (
+        <>
+          <span className="skeleton-line title" />
+          {blocks.slice(0, 5).map((index) => (
+            <div className="skeleton-form-row" key={index} />
+          ))}
+          <div className="skeleton-button" />
+        </>
+      ) : variant === "table" ? (
+        <>
+          <div className="skeleton-toolbar" />
+          <div className="skeleton-table">
+            {blocks.slice(0, 6).map((index) => (
+              <div key={index} />
+            ))}
+          </div>
+        </>
+      ) : variant === "list" ? (
+        <div className="skeleton-list">
+          {blocks.slice(0, 5).map((index) => (
+            <div className="skeleton-list-row" key={index}>
+              <span />
+              <span />
+              <span />
+            </div>
+          ))}
         </div>
-      ))}
+      ) : (
+        <div className="skeleton-grid">
+          {blocks.map((value) => (
+            <div className="skeleton-card" key={value}>
+              <div />
+              <span />
+              <span />
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -82,8 +130,8 @@ export function ErrorState({ error, retry }) {
     </div>
   );
 }
-export function DataState({ query, children }) {
-  if (query.isPending) return <Loading />;
+export function DataState({ query, children, loading = "cards" }) {
+  if (query.isPending) return <Loading variant={loading} />;
   if (query.isError)
     return <ErrorState error={query.error} retry={query.refetch} />;
   return children(query.data);

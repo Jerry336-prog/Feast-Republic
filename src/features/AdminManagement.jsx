@@ -52,7 +52,7 @@ export function MenuManagement() {
           onChange={(event) => setSearch(event.target.value)}
         />
       </div>
-      <DataState query={query}>
+      <DataState query={query} loading="table">
         {(items) => (
           <div className="panel table-scroll">
             <table>
@@ -173,7 +173,7 @@ export function MealEditor() {
         title={id ? "A little refinement." : "Something delicious starts here."}
         description="Meal details, customizations and publication in one place."
       />
-      <DataState query={query}>
+      <DataState query={query} loading="table">
         {(items) => {
           const item = id ? items.find((value) => value.id === id) : {};
           return item ? (
@@ -405,9 +405,7 @@ function MealEditorForm({ item, categories, groups }) {
             onChange={imageFile}
           />
         </label>
-        <p className="subtle">
-          JPG, PNG or WebP · maximum 2 MB.
-        </p>
+        <p className="subtle">JPG, PNG or WebP · maximum 2 MB.</p>
         {image && (
           <button
             type="button"
@@ -590,8 +588,8 @@ export function ResourceManagement({ resource }) {
           <Icon name="shield" />
           <p>
             <strong>Staff:</strong> orders, kitchen, delivery and availability.{" "}
-            <strong>Administrators:</strong> full restaurant management.
-            Live access follows these assigned permissions.
+            <strong>Administrators:</strong> full restaurant management. Live
+            access follows these assigned permissions.
           </p>
         </div>
       )}
@@ -603,7 +601,7 @@ export function ResourceManagement({ resource }) {
           onChange={(event) => setSearch(event.target.value)}
         />
       </div>
-      <DataState query={query}>
+      <DataState query={query} loading="table">
         {(items) => (
           <div className="panel table-scroll">
             <table>
@@ -833,7 +831,7 @@ export function MealOptions() {
           Add option group
         </button>
       </AdminHeading>
-      <DataState query={query}>
+      <DataState query={query} loading="table">
         {(items) => (
           <div className="option-group-grid">
             {items.map((group) => (
@@ -1047,7 +1045,7 @@ export function Notifications() {
         title="A little heads-up."
         description="Order updates and operational messages."
       />
-      <DataState query={query}>
+      <DataState query={query} loading="table">
         {(items) =>
           items.length ? (
             <div className="notification-list">

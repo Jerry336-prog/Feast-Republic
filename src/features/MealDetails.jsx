@@ -23,13 +23,13 @@ export default function MealDetails() {
         <Icon name="back" />
         Back to the menu
       </Link>
-      <DataState query={query}>
+      <DataState query={query} loading="meal">
         {(items) => {
           const item = items.find(
             (value) => value.slug === slug && value.published,
           );
           return item ? (
-            <DataState query={groups}>
+            <DataState query={groups} loading="form">
               {(options) => (
                 <MealForm key={slug} item={item} groups={options} />
               )}

@@ -292,6 +292,23 @@ textarea {
 }
 
 /* Tracking links stay usable on narrow screens. */
+.page-skeleton-meal {
+  grid-template-columns: 1fr;
+}
+.skeleton-meal-media {
+  min-height: min(62vw, 420px);
+}
+.skeleton-meal-copy {
+  align-content: start;
+}
+.skeleton-list-row {
+  grid-template-columns: 1fr;
+  height: 106px;
+  gap: 8px;
+}
+.skeleton-list-row span:last-child {
+  display: none;
+}
 .tracking-picker {
   position: relative;
   min-width: 0;

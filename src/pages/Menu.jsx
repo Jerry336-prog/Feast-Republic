@@ -71,7 +71,7 @@ export default function Menu() {
           </select>
         </div>
       </div>
-      <DataState query={query}>
+      <DataState query={query} loading="cards">
         {(items) => {
           const results = items
             .filter(

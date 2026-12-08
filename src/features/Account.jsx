@@ -49,7 +49,7 @@ export function Orders() {
           <Icon name="arrow" />
         </Link>
       </div>
-      <DataState query={query}>
+      <DataState query={query} loading="list">
         {(orders) =>
           orders.length ? (
             <div className="order-history">
@@ -164,7 +164,7 @@ export function OrderDetails() {
         <Icon name="back" />
         All your orders
       </Link>
-      <DataState query={orders}>
+      <DataState query={orders} loading="list">
         {(items) => {
           const order = items.find((value) => value.id === id);
           return order ? (
@@ -243,7 +243,7 @@ export function Favourites() {
           <h2>Your favourites.</h2>
         </div>
       </div>
-      <DataState query={query}>
+      <DataState query={query} loading="cards">
         {(items) => {
           const saved = items.filter(
             (item) => item.published && favourites.includes(item.id),
@@ -459,7 +459,7 @@ export function Addresses() {
           Add address
         </button>
       </div>
-      <DataState query={query}>
+      <DataState query={query} loading="list">
         {(items) =>
           items.length ? (
             <div className="address-grid">

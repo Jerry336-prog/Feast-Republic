@@ -225,7 +225,9 @@ export function PaymentPage() {
                 disabled={busy}
                 onClick={initialize}
               >
-                {busy ? "Opening secure checkout…" : "Retry payment for this order"}
+                {busy
+                  ? "Opening secure checkout…"
+                  : "Retry payment for this order"}
               </button>
             )}
           </div>
@@ -347,9 +349,7 @@ export function OrderSummary({ order }) {
   const notify = useUI((state) => state.notify);
   async function receipt() {
     if (isDemo) {
-      notify(
-        "PDF receipts become available after a real payment is verified.",
-      );
+      notify("PDF receipts become available after a real payment is verified.");
       return;
     }
     try {
@@ -764,7 +764,7 @@ export function TrackingDetails() {
         Sample order tracking · status changes in the demo restaurant workspace
         appear here.
       </DemoNotice>
-      <DataState query={query}>
+      <DataState query={query} loading="meal">
         {(order) => (
           <div className="order-layout">
             <div className="track-card">

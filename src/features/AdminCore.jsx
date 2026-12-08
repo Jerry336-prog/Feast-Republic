@@ -63,7 +63,7 @@ function DemoDashboard() {
           <option value="month">This month</option>
         </select>
       </AdminHeading>
-      <DataState query={orders}>
+      <DataState query={orders} loading="table">
         {(all) => {
           const now = new Date();
           const items = all.filter(
@@ -314,7 +314,7 @@ export function AdminOrders() {
           ))}
         </select>
       </div>
-      <DataState query={query}>
+      <DataState query={query} loading="table">
         {(orders) => {
           const filtered = orders.filter(
             (order) =>
@@ -385,7 +385,7 @@ export function AdminOrderDetails() {
         <Icon name="back" size={16} />
         All orders
       </Link>
-      <DataState query={query}>
+      <DataState query={query} loading="table">
         {(orders) => {
           const order = orders.find((item) => item.id === id);
           return order ? (
@@ -487,7 +487,7 @@ export function Kitchen() {
         title="A little care. A lot of flavour."
         description="Paid, confirmed orders ready for the kitchen."
       />
-      <DataState query={query}>
+      <DataState query={query} loading="table">
         {(orders) => {
           const queue = orders.filter(
             (order) =>
@@ -568,7 +568,7 @@ export function Deliveries() {
         title="From our kitchen to their table."
         description="Assign delivery and follow each dispatch."
       />
-      <DataState query={orders}>
+      <DataState query={orders} loading="table">
         {(items) => {
           const deliveries = items.filter(
             (item) =>
@@ -704,7 +704,7 @@ function DemoPayments() {
           )}
         </select>
       </div>
-      <DataState query={orders}>
+      <DataState query={orders} loading="table">
         {(items) => (
           <div className="panel table-scroll">
             <table>
@@ -789,7 +789,7 @@ function DemoTransaction() {
     }
   }
   return (
-    <DataState query={orders}>
+    <DataState query={orders} loading="table">
       {(items) => {
         const order = items.find((item) => item.id === id);
         return order ? (
@@ -833,9 +833,7 @@ function DemoTransaction() {
                   </button>
                 )}
                 {order.paymentStatus === "REFUND_PENDING" && (
-                  <p className="notice">
-                    Refund is under review.
-                  </p>
+                  <p className="notice">Refund is under review.</p>
                 )}
               </section>
             </div>
@@ -876,7 +874,7 @@ export function Customers() {
           onChange={(event) => setSearch(event.target.value)}
         />
       </div>
-      <DataState query={query}>
+      <DataState query={query} loading="table">
         {(items) => (
           <div className="panel table-scroll">
             <table>
@@ -934,7 +932,7 @@ export function CustomerDetails() {
   const customers = useCollection("customers", { admin: true });
   const orders = useAdminOrders();
   return (
-    <DataState query={customers}>
+    <DataState query={customers} loading="table">
       {(items) => {
         const customer = items.find((item) => item.id === id);
         const history =
@@ -1026,7 +1024,7 @@ function DemoReports() {
           </select>
         </label>
       </div>
-      <DataState query={query}>
+      <DataState query={query} loading="table">
         {(items) => {
           const orders = items.filter(
             (item) =>
@@ -1121,8 +1119,8 @@ function DemoReports() {
                 </div>
                 <p className="subtle">
                   Unpaid, failed, refunded and refund-pending records are
-                  excluded from paid revenue. Reports will reconcile
-                  payment and refund events.
+                  excluded from paid revenue. Reports will reconcile payment and
+                  refund events.
                 </p>
                 <div className="table-scroll">
                   <table>

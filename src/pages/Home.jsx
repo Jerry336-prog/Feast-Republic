@@ -96,7 +96,7 @@ export default function Home() {
             Explore the full menu <Icon name="arrow" />
           </Link>
         </div>
-        <DataState query={query}>
+        <DataState query={query} loading="cards">
           {(menu) => (
             <div className="food-grid">
               {menu
