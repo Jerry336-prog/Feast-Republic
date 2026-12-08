@@ -385,7 +385,7 @@ export function Checkout() {
               type="tel"
               autoComplete="tel"
               required
-              pattern="[+0-9 ()-]{7,20}"
+              pattern={"[0-9()+\\- ]{7,20}"}
               defaultValue={saved?.phone || ""}
             />
             <Field

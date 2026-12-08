@@ -336,7 +336,7 @@ export function Profile() {
           label="Phone number"
           name="phone"
           type="tel"
-          pattern="[+0-9 ()-]{7,20}"
+          pattern={"[0-9()+\\- ]{7,20}"}
           defaultValue={session.profile.phone}
         />
         <button className="button" disabled={busy}>
@@ -518,7 +518,7 @@ export function Addresses() {
             name="phone"
             type="tel"
             required
-            pattern="[+0-9 ()-]{7,20}"
+            pattern={"[0-9()+\\- ]{7,20}"}
             defaultValue={editing?.phone}
           />
           <Field
