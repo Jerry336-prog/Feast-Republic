@@ -238,7 +238,7 @@ export default function Auth({ kind = "login", admin = false }) {
         {isDemo && (
           <div className="demo-access">
             <DemoNotice>
-              No real authentication is performed in preview mode.
+              Demonstration access uses sample account details.
             </DemoNotice>
             {admin ? (
               <div className="button-row">

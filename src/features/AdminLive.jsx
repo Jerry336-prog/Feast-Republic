@@ -306,7 +306,7 @@ export function LiveTransaction() {
               )}
               {payment.refundStatus === "REFUND_PENDING" && (
                 <button className="button" onClick={() => setAction("submit")}>
-                  Submit refund to Paystack
+                  Submit refund request
                 </button>
               )}
               {["SUBMITTING", "RECONCILE"].includes(payment.refundStatus) && (
@@ -329,7 +329,7 @@ export function LiveTransaction() {
             }
             description={
               action === "submit"
-                ? "This sends the refund request to Paystack. Completion requires provider confirmation."
+                ? "This sends the refund request for review. Completion requires confirmation."
                 : "This records a review request without transferring money."
             }
           />
@@ -413,7 +413,7 @@ export function LiveReports() {
               <h2>{label(kind)} report</h2>
               <p>
                 Net revenue includes verified payment attempts less refunds
-                confirmed by Paystack. Pending refunds remain separate until
+                confirmed by the payment provider. Pending refunds remain separate until
                 completion.
               </p>
               <button

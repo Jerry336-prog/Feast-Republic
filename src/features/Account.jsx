@@ -282,7 +282,7 @@ export function Profile() {
     }
     if (password && isDemo) {
       setError(
-        "Password changes require the authenticated Django backend. No password has been saved.",
+        "Password changes are unavailable in this demonstration. No password has been saved.",
       );
       return;
     }

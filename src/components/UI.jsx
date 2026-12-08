@@ -94,7 +94,7 @@ export function DemoNotice({ children }) {
       <Icon name="eye" size={16} />
       <span>
         {children ||
-          "Preview mode · sample data. No real orders, payments or accounts."}
+          "Demonstration mode · sample data. No real orders, payments or accounts."}
       </span>
     </div>
   ) : null;

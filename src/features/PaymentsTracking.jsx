@@ -202,7 +202,7 @@ export function PaymentPage() {
             ? "Verification needs another look"
             : "Verifying your payment"}
         </h1>
-        <p>Payment is confirmed by the server, never by this page alone.</p>
+        <p>Payment is confirmed securely before your order is prepared.</p>
         <FormMessage
           error
           message={
@@ -225,7 +225,7 @@ export function PaymentPage() {
                 disabled={busy}
                 onClick={initialize}
               >
-                {busy ? "Opening Paystack…" : "Retry payment for this order"}
+                {busy ? "Opening secure checkout…" : "Retry payment for this order"}
               </button>
             )}
           </div>
@@ -285,7 +285,7 @@ export function PaymentPage() {
     <section className="container section payment-page">
       <DemoNotice>
         Payment simulator · these controls demonstrate payment states without
-        contacting Paystack.
+        processing a real payment.
       </DemoNotice>
       <div className={`payment-symbol ${failed ? "failed" : ""}`}>
         <Icon name={failed ? "alert" : "shield"} size={38} />
@@ -331,10 +331,10 @@ export function PaymentPage() {
       ) : (
         <button className="button" disabled={busy} onClick={initialize}>
           {busy
-            ? "Opening Paystack…"
+            ? "Opening secure checkout…"
             : failed
               ? "Retry payment"
-              : "Pay securely with Paystack"}
+              : "Pay securely online"}
         </button>
       )}
       <Link className="text-link" to="/checkout">
@@ -348,7 +348,7 @@ export function OrderSummary({ order }) {
   async function receipt() {
     if (isDemo) {
       notify(
-        "PDF receipts become available after Django verifies real payments.",
+        "PDF receipts become available after a real payment is verified.",
       );
       return;
     }

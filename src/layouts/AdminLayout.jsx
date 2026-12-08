@@ -187,9 +187,8 @@ export default function AdminLayout() {
         </header>
         <div className="admin-content">
           <DemoNotice>
-            Interactive workspace preview · sample operations only. Role
-            restrictions here are UI previews; Django must enforce production
-            permissions.
+            Interactive workspace preview · sample operations only. Live access
+            follows your restaurant role.
           </DemoNotice>
           <AdminPermission>
             <Outlet />

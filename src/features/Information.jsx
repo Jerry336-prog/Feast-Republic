@@ -45,7 +45,7 @@ export function Contact() {
     setMessage("");
     if (isDemo) {
       setMessage(
-        "Your message passes the preview check. It has not been sent; messaging will be connected with Django.",
+        "Your message passes the demonstration check. It has not been sent yet.",
       );
       return;
     }
@@ -162,11 +162,11 @@ const privacy = [
   ],
   [
     "Payment information",
-    "Payments will be processed using Paystack hosted checkout. Feast Republic does not ask you to enter card details directly into its own forms. Payment status and transaction references are verified through the backend.",
+    "Payments are handled through a secure hosted checkout. Feast Republic does not ask you to enter card details directly into its own forms. Payment status and transaction references are checked before an order is prepared.",
   ],
   [
-    "Browser storage and preview mode",
-    "The current preview stores your bag, favourites and sample restaurant data locally. Account profile details and delivery addresses in preview mode remain in session memory and are cleared when you sign out or reload.",
+    "Browser storage and demonstrations",
+    "Demonstration browsing stores your bag, favourites and sample restaurant data locally. Account profile details and delivery addresses in demonstration mode are cleared when you sign out or reload.",
   ],
   [
     "Who receives information",
@@ -188,15 +188,15 @@ const terms = [
   ],
   [
     "Orders and availability",
-    "Meals, portion options, prices and delivery availability are checked by the backend before an order is created. An unavailable item or an unsupported delivery zone cannot be ordered.",
+    "Meals, portion options, prices and delivery availability are checked before an order is created. An unavailable item or an unsupported delivery zone cannot be ordered.",
   ],
   [
     "Online payments",
-    "Online payment is required before preparation. Payment on delivery is not offered. A payment redirect is not confirmation: the server must independently verify a successful transaction.",
+    "Online payment is required before preparation. Payment on delivery is not offered. A payment redirect is not confirmation: the transaction must be independently verified.",
   ],
   [
     "Delivery",
-    "Delivery fees depend on the selected zone. Order tracking shows status updates rather than live GPS. Estimated delivery times must be confirmed by the restaurant and are not guaranteed in this preview.",
+    "Delivery fees depend on the selected zone. Order tracking shows status updates rather than live GPS. Estimated delivery times must be confirmed by the restaurant.",
   ],
   [
     "Cancellations and refunds",

@@ -10,11 +10,11 @@ const faqs = [
   ],
   [
     "How do payments work?",
-    "Online payment is the only payment method. When the backend is connected, Paystack will process payment and Django will verify it before the restaurant prepares your order.",
+    "Online payment is the only payment method. Your payment is checked securely before the restaurant prepares your order.",
   ],
   [
     "Where do you deliver?",
-    "Choose an available delivery zone at checkout. Delivery coverage and fees must be confirmed by the restaurant; preview zones are illustrative.",
+    "Choose an available delivery zone at checkout. Delivery coverage and fees are shown before you place your order.",
   ],
   [
     "Can I customize my meal?",

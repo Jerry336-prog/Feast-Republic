@@ -69,7 +69,7 @@ export async function request(
     if (contentType.includes("text/html")) {
       throw new ApiError(
         response.ok
-          ? "The website could not reach the restaurant API. Please try again shortly."
+          ? "The website could not reach the restaurant service. Please try again shortly."
           : "The restaurant service is temporarily unavailable. Please try again shortly.",
         response.ok ? 502 : response.status,
       );
@@ -78,13 +78,13 @@ export async function request(
       data = await response.json();
     } catch {
       throw new ApiError(
-        "The restaurant API returned an invalid response. Please try again shortly.",
+        "The restaurant service returned an invalid response. Please try again shortly.",
         502,
       );
     }
     if (data === null) {
       throw new ApiError(
-        "The restaurant API returned an empty response. Please try again shortly.",
+        "The restaurant service returned an empty response. Please try again shortly.",
         502,
       );
     }
@@ -112,7 +112,7 @@ export async function requestList(initial, options = {}) {
     if (Array.isArray(data)) return data;
     if (!Array.isArray(data?.results))
       throw new ApiError(
-        "The restaurant API returned an invalid collection.",
+        "The restaurant service returned an invalid collection.",
         502,
       );
     result.push(...data.results);

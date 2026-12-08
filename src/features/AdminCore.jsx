@@ -781,7 +781,7 @@ function DemoTransaction() {
         });
       client.invalidateQueries();
       setConfirm(false);
-      notify("Refund review requested. No refund is issued by this frontend.");
+      notify("Refund review requested. The restaurant team will follow up.");
     } catch (issue) {
       notify(errorMessage(issue));
     } finally {
@@ -810,7 +810,7 @@ function DemoTransaction() {
                   <dt>Currency</dt>
                   <dd>NGN</dd>
                   <dt>Method</dt>
-                  <dd>Online · {isDemo ? "simulated" : "Paystack"}</dd>
+                  <dd>Online payment</dd>
                   <dt>Status</dt>
                   <dd>
                     <Status value={order.paymentStatus} />
@@ -819,7 +819,7 @@ function DemoTransaction() {
                   <dd>
                     {isDemo
                       ? "Sample record, not a real verified transaction"
-                      : "Verified by Django"}
+                      : "Verified transaction"}
                   </dd>
                   <dt>Recorded</dt>
                   <dd>{new Date(order.created).toLocaleString("en-NG")}</dd>
@@ -834,7 +834,7 @@ function DemoTransaction() {
                 )}
                 {order.paymentStatus === "REFUND_PENDING" && (
                   <p className="notice">
-                    Refund is under review. Backend processing is required.
+                    Refund is under review.
                   </p>
                 )}
               </section>
@@ -1121,7 +1121,7 @@ function DemoReports() {
                 </div>
                 <p className="subtle">
                   Unpaid, failed, refunded and refund-pending records are
-                  excluded from paid revenue. Backend reports will reconcile
+                  excluded from paid revenue. Reports will reconcile
                   payment and refund events.
                 </p>
                 <div className="table-scroll">

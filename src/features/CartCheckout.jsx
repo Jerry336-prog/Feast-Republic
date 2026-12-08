@@ -463,7 +463,7 @@ export function Checkout() {
               ? "Checking your feast…"
               : isDemo
                 ? "Preview online payment"
-                : "Continue to Paystack"}
+                : "Continue to secure payment"}
             <Icon name="arrow" />
           </button>
           <Link className="text-link" to="/cart">

@@ -108,7 +108,7 @@ it("rejects a successful SPA HTML response instead of treating it as API success
   );
   await expect(request("auth/me/")).rejects.toMatchObject({
     status: 502,
-    message: expect.stringContaining("restaurant API"),
+    message: expect.stringContaining("restaurant service"),
   });
 });
 it("reports malformed and empty API responses", async () => {

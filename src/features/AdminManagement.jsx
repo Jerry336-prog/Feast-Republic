@@ -406,8 +406,7 @@ function MealEditorForm({ item, categories, groups }) {
           />
         </label>
         <p className="subtle">
-          JPG, PNG or WebP · maximum 2 MB. Live uploads will be sent through
-          Django to Supabase Storage.
+          JPG, PNG or WebP · maximum 2 MB.
         </p>
         {image && (
           <button
@@ -592,7 +591,7 @@ export function ResourceManagement({ resource }) {
           <p>
             <strong>Staff:</strong> orders, kitchen, delivery and availability.{" "}
             <strong>Administrators:</strong> full restaurant management.
-            Production access must be enforced by Django.
+            Live access follows these assigned permissions.
           </p>
         </div>
       )}
@@ -761,8 +760,8 @@ export function ResourceManagement({ resource }) {
           )}
           {resource === "staff" && (
             <p className="subtle">
-              Passwords are never assigned or stored here. Django will handle
-              secure account setup.
+              Passwords are never assigned or stored here. Account setup is
+              completed securely by the account owner.
             </p>
           )}
           <FormMessage error message={error} />
@@ -775,7 +774,7 @@ export function ResourceManagement({ resource }) {
         open={!!deleting}
         onClose={() => setDeleting(null)}
         title={`Remove this ${config.singular}?`}
-        description="Deactivate instead if this record is still needed. Historical references must be protected by the backend."
+        description="Deactivate instead if this record is still needed. Historical references are protected."
         busy={remove.isPending}
         onConfirm={async () => {
           try {
@@ -1189,7 +1188,7 @@ export function RestaurantSettings() {
               Accept online orders
             </label>
             <p className="subtle">
-              Availability and opening hours must also be validated by Django.
+              Availability and opening hours are checked when orders are placed.
               Pausing ordering does not hide the website.
             </p>
             <FormMessage error message={error} />
@@ -1218,7 +1217,7 @@ export function RestaurantSettings() {
           </div>
         ) : (
           <p className="subtle">
-            Audit events will be loaded from the authenticated backend.
+            Audit events are available to authenticated team members.
           </p>
         )}
       </section>
@@ -1286,8 +1285,8 @@ export function AdminProfile() {
             Request password reset
           </Link>
           <p className="subtle">
-            Passwords and role changes must be handled by authenticated Django
-            endpoints.
+            Passwords and role changes are handled through secure account
+            controls.
           </p>
         </section>
       </div>

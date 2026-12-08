@@ -120,7 +120,7 @@ export default function Menu() {
         }}
       </DataState>
       <p className="image-note">
-        Illustrative food images. Sample menu and prices in preview mode.
+        Illustrative food images. Sample menu and prices for demonstration.
       </p>
     </section>
   );
